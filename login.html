@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Site descontinuado | Portal de Destravamento</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0b1020;
+      --card: #121a35;
+      --line: rgba(255,255,255,.09);
+      --text: #edf2ff;
+      --muted: #aab8df;
+      --accent: #7c5cff;
+      --accent-2: #14d3a6;
+      --danger: #ff6b7a;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,92,255,.22), transparent 25%),
+        radial-gradient(circle at top right, rgba(20,211,166,.16), transparent 30%),
+        linear-gradient(180deg, #0a1021 0%, #0d1430 100%);
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.7), transparent 90%);
+      pointer-events: none;
+    }
+
+    .bg-orb {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: .28;
+      pointer-events: none;
+    }
+
+    .orb-1 { background: #7c5cff; top: -120px; left: -90px; }
+    .orb-2 { background: #14d3a6; right: -120px; top: 220px; }
+
+    .login-shell {
+      width: min(1100px, 100%);
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      background: rgba(17, 24, 48, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-left {
+      padding: 42px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .72rem;
+      color: #8ea0d7;
+      margin: 0 0 8px;
+      font-weight: 700;
+    }
+
+    .login-left h1 {
+      margin: 0;
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: .95;
+    }
+
+    .login-left h1 span {
+      color: #fff5a6;
+      text-shadow: 0 0 20px rgba(255,245,166,.28);
+    }
+
+    .hero-text {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      display: grid;
+      gap: 6px;
+      max-width: 620px;
+    }
+
+    .info-box strong {
+      color: #fff5a6;
+      font-size: 1.05rem;
+    }
+
+    .info-box small {
+      color: #b6c2e8;
+      font-size: .92rem;
+    }
+
+    .login-right {
+      background: #f4f6fb;
+      color: #1d2852;
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .login-right h2 {
+      margin: 0 0 10px;
+      font-size: 2.6rem;
+      line-height: 1;
+      font-weight: 800;
+      color: #1d2852;
+    }
+
+    .login-subtitle {
+      color: #5e6f86;
+      margin-bottom: 28px;
+      font-size: .98rem;
+      line-height: 1.5;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: .98rem;
+      color: #0c2440;
+    }
+
+    .form-control {
+      width: 100%;
+      height: 58px;
+      border-radius: 16px;
+      border: 1px solid #d5dde7;
+      background: #dfe7f2;
+      font-size: 1rem;
+      padding: 0 18px;
+      outline: none;
+      margin-bottom: 20px;
+    }
+
+    .form-control:focus {
+      border-color: #7c5cff;
+      box-shadow: 0 0 0 4px rgba(124,92,255,.12);
+    }
+
+    .btn-login {
+      width: 100%;
+      height: 58px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #7c5cff, #14d3a6);
+      color: white;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(124,92,255,.18);
+    }
+
+    .btn-login:hover {
+      filter: brightness(1.05);
+    }
+
+    #erro {
+      color: var(--danger);
+      font-weight: 700;
+      min-height: 24px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .login-foot {
+      margin-top: 20px;
+      color: #6d7b91;
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 960px) {
+      .login-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .login-left, .login-right {
+        padding: 28px;
+      }
+    }
+  
+.notice-icon {font-size: 3rem; margin-bottom: 18px; color: #925600;}
+.login-right h2 {color:#925600;font-size:clamp(1.8rem, 3vw, 2.6rem);line-height:1.12;}
+.closed-label {background:#fff0ce;color:#754500;padding:16px;border-radius:16px;text-align:center;font-weight:800;}
+.center-shell {width:min(850px,100%);min-height:0;display:block;text-align:center;padding:clamp(24px,6vw,64px);background:rgba(17,24,48,.88);}
+.center-shell .hero-text {margin:20px auto;}
+.center-shell .info-box {margin:26px auto 0;}
+.center-shell h2 {font-size:clamp(2rem,5vw,3.5rem);color:#ffd86b;margin:14px 0;line-height:1.1;}
+.center-shell .notice-icon {color:#ffd86b;margin:28px 0 0;}
+.center-shell .eyebrow {margin-bottom:16px;}
+.center-shell h1 {font-family:'Baloo 2',system-ui,sans-serif;font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:0;}
+.center-shell h1 span {color:#fff5a6;}
+@media(max-width:600px){body{padding:14px}.login-shell{min-height:0}.login-left,.login-right{padding:24px;}}
+</style>
+</head>
+<body>
+<div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div><div class="bg-grid"></div>
+<main class="login-shell"><section class="login-left"><p class="eyebrow">Painel de apoio à gestão</p><h1>🧭 Portal <span>de Destravamento - SIT</span></h1><p class="hero-text">Agradecemos a todos pela participação, dedicação e parceria ao longo desta jornada.</p><div class="info-box"><strong>Atividades encerradas</strong><small>O portal não está mais disponível.</small></div></section><section class="login-right"><div class="notice-icon" aria-hidden="true">⚠</div><p class="eyebrow" style="color:#5e6f86">Comunicado de encerramento</p><h2>SITE DESCONTINUADO</h2><p class="login-subtitle">O Portal de Destravamento teve suas atividades encerradas e não está mais disponível para acesso ou atualização.</p><div class="closed-label">Acesso encerrado</div><div class="login-foot">Obrigado por fazer parte desta jornada.</div></section></main></body></html>
