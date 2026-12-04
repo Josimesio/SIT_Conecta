@@ -6,689 +6,250 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal de Destravamento - Visão Geral</title>
+  <title>Site descontinuado | Portal de Destravamento</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20260429_1712" />
-
-  <script src="auth.js"></script>
-  <script>
-    protegerPagina("login.html");
-  </script>
 
   <style>
-    .leaderboard-stage {
+    :root {
+      --bg: #0b1020;
+      --card: #121a35;
+      --line: rgba(255,255,255,.09);
+      --text: #edf2ff;
+      --muted: #aab8df;
+      --accent: #7c5cff;
+      --accent-2: #14d3a6;
+      --danger: #ff6b7a;
+      --shadow: 0 24px 70px rgba(0,0,0,.35);
+      --radius: 24px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124,92,255,.22), transparent 25%),
+        radial-gradient(circle at top right, rgba(20,211,166,.16), transparent 30%),
+        linear-gradient(180deg, #0a1021 0%, #0d1430 100%);
+      color: var(--text);
+    }
+
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: linear-gradient(180deg, rgba(0,0,0,.7), transparent 90%);
+      pointer-events: none;
+    }
+
+    .bg-orb {
+      position: fixed;
+      width: 440px;
+      height: 440px;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: .28;
+      pointer-events: none;
+    }
+
+    .orb-1 { background: #7c5cff; top: -120px; left: -90px; }
+    .orb-2 { background: #14d3a6; right: -120px; top: 220px; }
+
+    .login-shell {
+      width: min(1100px, 100%);
+      min-height: 640px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      background: rgba(17, 24, 48, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      position: relative;
+      z-index: 1;
+    }
+
+    .login-left {
+      padding: 42px;
+      background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+      backdrop-filter: blur(14px);
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      justify-content: center;
     }
 
-    .leader-spotlight {
-      position: relative;
-      overflow: hidden;
-      border-radius: 24px;
-      padding: 24px;
-      background:
-        radial-gradient(circle at top right, rgba(255, 215, 0, 0.20), transparent 35%),
-        linear-gradient(135deg, rgba(124, 92, 255, 0.24), rgba(20, 211, 166, 0.18));
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
-    }
-
-    .leader-spotlight::after {
-      content: "🧭";
-      position: absolute;
-      top: 16px;
-      right: 18px;
-      font-size: 30px;
-      opacity: 0.95;
-    }
-
-    .leader-spotlight-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 12px;
-    }
-
-    .leader-crown {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 215, 0, 0.16);
-      color: #ffe28a;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    .eyebrow {
       text-transform: uppercase;
-    }
-
-    .leader-spotlight-name {
-      margin: 0;
-      font-size: 1.55rem;
-      font-weight: 800;
-      line-height: 1.15;
-    }
-
-    .leader-spotlight-meta {
-      margin-top: 8px;
-      font-size: 0.95rem;
-      opacity: 0.86;
-    }
-
-    .leader-spotlight-score {
-      min-width: 110px;
-      text-align: right;
-    }
-
-    .leader-spotlight-score strong {
-      display: block;
-      font-size: 2rem;
-      line-height: 1;
-      font-weight: 800;
-    }
-
-    .leader-spotlight-score span {
-      font-size: 0.8rem;
-      opacity: 0.82;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .leader-spotlight-track {
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      overflow: hidden;
-      margin-top: 18px;
-    }
-
-    .leader-spotlight-fill {
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #ffd86b, #14d3a6);
-    }
-
-    .leaderboard-chasers {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-    }
-
-    .chaser-card {
-      border-radius: 20px;
-      padding: 18px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .chaser-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(125, 255, 216, 0.35);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-    }
-
-    .chaser-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 10px;
-    }
-
-    .chaser-place {
-      width: 38px;
-      height: 38px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      background: rgba(255, 255, 255, 0.09);
-    }
-
-    .chaser-card.top-2 {
-      background:
-        radial-gradient(circle at top right, rgba(220, 220, 220, 0.22), transparent 38%),
-        linear-gradient(135deg, rgba(185, 192, 205, 0.28), rgba(255, 255, 255, 0.07));
-      border-color: rgba(220, 230, 255, 0.22);
-    }
-
-    .chaser-card.top-3 {
-      background:
-        radial-gradient(circle at top right, rgba(205, 127, 50, 0.20), transparent 38%),
-        linear-gradient(135deg, rgba(166, 104, 53, 0.28), rgba(255, 255, 255, 0.06));
-      border-color: rgba(230, 170, 120, 0.20);
-    }
-
-    .chaser-card.top-2 .chaser-place {
-      background: linear-gradient(135deg, rgba(210, 215, 225, 0.85), rgba(140, 150, 168, 0.65));
-      color: #142033;
-      box-shadow: 0 8px 20px rgba(200, 210, 230, 0.18);
-    }
-
-    .chaser-card.top-3 .chaser-place {
-      background: linear-gradient(135deg, rgba(214, 145, 91, 0.88), rgba(126, 73, 36, 0.72));
-      color: #fff6ef;
-      box-shadow: 0 8px 20px rgba(205, 127, 50, 0.18);
-    }
-
-    .chaser-card.top-2 .chaser-score strong {
-      color: #e7eefc;
-    }
-
-    .chaser-card.top-3 .chaser-score strong {
-      color: #ffd8bc;
-    }
-
-    .chaser-name {
-      font-size: 1rem;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .chaser-meta {
-      margin-top: 6px;
-      font-size: 0.84rem;
-      opacity: 0.8;
-    }
-
-    .chaser-score {
-      text-align: right;
-      white-space: nowrap;
-    }
-
-    .chaser-score strong {
-      display: block;
-      font-size: 1.2rem;
-      font-weight: 800;
-    }
-
-    .chaser-score span {
-      font-size: 0.74rem;
-      opacity: 0.78;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-
-    .leaderboard-rest {
-      display: grid;
-      gap: 10px;
-      padding-top: 2px;
-    }
-
-    .leaderboard-rest-title {
-      color: #aab8df;
-      font-size: 0.78rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-top: 2px;
-    }
-
-    .leaderboard-rest-list {
-      display: grid;
-      gap: 8px;
-    }
-
-    .leaderboard-rest-row {
-      display: grid;
-      grid-template-columns: 52px 1fr auto;
-      gap: 12px;
-      align-items: center;
-      padding: 12px 14px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.065);
-    }
-
-    .rest-position {
-      width: 38px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.08);
-      color: #d8e1ff;
-      font-weight: 800;
-    }
-
-    .rest-main {
-      min-width: 0;
-      display: grid;
-      gap: 3px;
-    }
-
-    .rest-main strong {
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-      font-size: 0.95rem;
-    }
-
-    .rest-main span {
-      color: #aab8df;
-      font-size: 0.82rem;
-    }
-
-    .rest-percent {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #fff5a6;
-      white-space: nowrap;
-    }
-
-    .front-label {
+      letter-spacing: .14em;
+      font-size: .72rem;
       color: #8ea0d7;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.10em;
-      text-transform: uppercase;
-      margin-bottom: 4px;
+      margin: 0 0 8px;
+      font-weight: 700;
     }
 
-    .front-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 14px;
-    }
-
-
-
-
-    .view-switcher-panel {
-      margin: 18px 0;
-      padding: 18px 20px;
-      border-radius: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      background:
-        radial-gradient(circle at top right, rgba(255, 245, 166, 0.16), transparent 34%),
-        linear-gradient(135deg, rgba(124, 92, 255, 0.18), rgba(20, 211, 166, 0.10));
-      border: 1px solid rgba(255, 245, 166, 0.22);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
-    }
-
-    .view-switcher-copy { min-width: 0; }
-
-    .view-switcher-copy h2 {
-      margin: 4px 0 5px;
-      font-size: 1.05rem;
-      line-height: 1.2;
-    }
-
-    .view-switcher-copy p {
+    .login-left h1 {
       margin: 0;
-      color: #b9c5ed;
-      font-size: 0.88rem;
+      font-family: 'Baloo 2', cursive;
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: .95;
     }
 
-    .view-switcher-control {
-      min-width: 280px;
+    .login-left h1 span {
+      color: #fff5a6;
+      text-shadow: 0 0 20px rgba(255,245,166,.28);
+    }
+
+    .hero-text {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.04rem;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .info-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
       display: grid;
       gap: 6px;
+      max-width: 620px;
     }
 
-    .view-switcher-control label {
+    .info-box strong {
       color: #fff5a6;
-      font-size: 0.74rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 1.05rem;
     }
 
-    .view-select {
-      width: 100%;
-      appearance: none;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 16px;
-      padding: 13px 44px 13px 14px;
-      color: #f8fbff;
-      font: inherit;
-      font-weight: 800;
-      background:
-        linear-gradient(45deg, transparent 50%, #fff5a6 50%) calc(100% - 22px) center / 7px 7px no-repeat,
-        linear-gradient(135deg, rgba(8, 18, 44, 0.92), rgba(20, 37, 76, 0.92));
-      cursor: pointer;
-      outline: none;
+    .info-box small {
+      color: #b6c2e8;
+      font-size: .92rem;
     }
 
-    .view-select:focus {
-      border-color: rgba(255, 245, 166, 0.65);
-      box-shadow: 0 0 0 4px rgba(255, 245, 166, 0.10);
-    }
-
-    .view-select option {
-      background: #111a35;
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    @media (max-width: 760px) {
-      .view-switcher-panel {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
-      .view-switcher-control { min-width: 0; }
-    }
-    .occurrence-panel {
-      margin-top: 18px;
-      padding: 22px;
-      border: 1px solid rgba(255, 77, 109, 0.30);
-      background:
-        radial-gradient(circle at top right, rgba(255, 77, 109, 0.22), transparent 34%),
-        linear-gradient(135deg, rgba(255, 77, 109, 0.13), rgba(124, 92, 255, 0.12));
-      box-shadow: 0 18px 42px rgba(255, 77, 109, 0.10), 0 14px 36px rgba(0, 0, 0, 0.18);
-    }
-
-    .occurrence-head {
+    .login-right {
+      background: #f4f6fb;
+      color: #1d2852;
+      padding: 42px;
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 18px;
+      flex-direction: column;
+      justify-content: center;
     }
 
-    .occurrence-title h3 {
-      margin: 4px 0 0;
-      font-size: 1.35rem;
-    }
-
-    .occurrence-total {
-      min-width: 150px;
-      text-align: right;
-    }
-
-    .occurrence-total strong {
-      display: block;
-      font-size: 2.45rem;
+    .login-right h2 {
+      margin: 0 0 10px;
+      font-size: 2.6rem;
       line-height: 1;
       font-weight: 800;
-      color: #ffb4c1;
+      color: #1d2852;
     }
 
-    .occurrence-total span {
+    .login-subtitle {
+      color: #5e6f86;
+      margin-bottom: 28px;
+      font-size: .98rem;
+      line-height: 1.5;
+    }
+
+    .form-label {
       display: block;
-      margin-top: 5px;
-      font-size: 0.78rem;
-      color: #ffd8df;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .occurrence-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-    }
-
-    .occurrence-item {
-      padding: 14px;
-      border-radius: 18px;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.095);
-    }
-
-    .occurrence-item-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
       margin-bottom: 8px;
-    }
-
-    .occurrence-scenario {
-      font-size: 0.98rem;
       font-weight: 800;
-      line-height: 1.2;
+      font-size: .98rem;
+      color: #0c2440;
     }
 
-    .occurrence-count {
-      min-width: 38px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 12px;
-      background: rgba(255, 77, 109, 0.20);
-      color: #ffd8df;
-      font-weight: 800;
-    }
-
-    .occurrence-meta {
-      display: grid;
-      gap: 4px;
-      color: #c7d3ff;
-      font-size: 0.82rem;
-    }
-
-    .occurrence-empty {
-      padding: 16px;
-      border-radius: 18px;
-      background: rgba(20, 211, 166, 0.10);
-      border: 1px solid rgba(20, 211, 166, 0.20);
-      color: #c9fff1;
-      font-weight: 700;
-    }
-
-    @media (max-width: 640px) {
-      .occurrence-head {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .occurrence-total {
-        text-align: left;
-      }
-    }
-
-
-    @media (max-width: 640px) {
-      .leaderboard-rest-row {
-        grid-template-columns: 44px 1fr;
-      }
-
-      .rest-percent {
-        grid-column: 2;
-        justify-self: start;
-      }
-    }
-
-
-    .page-intro {
-      margin: 18px 0;
-      padding: 20px 22px;
-      border-radius: 24px;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-    }
-
-    .page-intro h2 {
-      margin: 4px 0 6px;
-      font-size: 1.35rem;
-    }
-
-    .page-intro p {
-      margin: 0;
-      color: #b9c5ed;
-    }
-
-    .full-page-card {
-      margin-top: 18px;
-    }
-
-    .home-main-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 18px;
-    }
-
-    .quick-links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .quick-link-card {
-      display: block;
-      padding: 18px;
-      border-radius: 20px;
-      text-decoration: none;
-      color: inherit;
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      transition: transform .18s ease, border-color .18s ease;
-    }
-
-    .quick-link-card:hover {
-      transform: translateY(-2px);
-      border-color: rgba(255, 245, 166, 0.34);
-    }
-
-    .quick-link-card strong {
-      display: block;
+    .form-control {
+      width: 100%;
+      height: 58px;
+      border-radius: 16px;
+      border: 1px solid #d5dde7;
+      background: #dfe7f2;
       font-size: 1rem;
-      margin-bottom: 6px;
+      padding: 0 18px;
+      outline: none;
+      margin-bottom: 20px;
     }
 
-    .quick-link-card span {
-      color: #b9c5ed;
-      font-size: .86rem;
+    .form-control:focus {
+      border-color: #7c5cff;
+      box-shadow: 0 0 0 4px rgba(124,92,255,.12);
     }
 
-    .status-bloqueado {
-      background: rgba(255, 77, 109, 0.16);
-      color: #ffb4c1;
-      border: 1px solid rgba(255, 77, 109, 0.26);
+    .btn-login {
+      width: 100%;
+      height: 58px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(90deg, #7c5cff, #14d3a6);
+      color: white;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(124,92,255,.18);
     }
 
-  </style>
+    .btn-login:hover {
+      filter: brightness(1.05);
+    }
 
+    #erro {
+      color: var(--danger);
+      font-weight: 700;
+      min-height: 24px;
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .login-foot {
+      margin-top: 20px;
+      color: #6d7b91;
+      text-align: center;
+      font-size: .9rem;
+    }
+
+    @media (max-width: 960px) {
+      .login-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .login-left, .login-right {
+        padding: 28px;
+      }
+    }
+  
+.notice-icon {font-size: 3rem; margin-bottom: 18px; color: #925600;}
+.login-right h2 {color:#925600;font-size:clamp(1.8rem, 3vw, 2.6rem);line-height:1.12;}
+.closed-label {background:#fff0ce;color:#754500;padding:16px;border-radius:16px;text-align:center;font-weight:800;}
+.center-shell {width:min(850px,100%);min-height:0;display:block;text-align:center;padding:clamp(24px,6vw,64px);background:rgba(17,24,48,.88);}
+.center-shell .hero-text {margin:20px auto;}
+.center-shell .info-box {margin:26px auto 0;}
+.center-shell h2 {font-size:clamp(2rem,5vw,3.5rem);color:#ffd86b;margin:14px 0;line-height:1.1;}
+.center-shell .notice-icon {color:#ffd86b;margin:28px 0 0;}
+.center-shell .eyebrow {margin-bottom:16px;}
+.center-shell h1 {font-family:'Baloo 2',system-ui,sans-serif;font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:0;}
+.center-shell h1 span {color:#fff5a6;}
+@media(max-width:600px){body{padding:14px}.login-shell{min-height:0}.login-left,.login-right{padding:24px;}}
+</style>
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-grid"></div>
-
-  <button class="logout-floating" onclick="fazerLogout()">Sair</button>
-
-  <main class="app-shell">
-    <header class="hero card glass">
-      <div class="hero-copy">
-        <p class="eyebrow">Painel de apoio à gestão</p>
-        <h1>🧭 Portal <span>de Destravamento</span></h1>
-        <p class="hero-text">
-          Visão executiva para acompanhar a saúde da execução, evidenciar impedimentos reais,
-          dependências, ocorrências e pontos que precisam de ação conjunta. O foco sai da pessoa e vai para o problema.
-        </p>
-
-        <div class="data-update-box">
-          <span class="data-update-label">Última atualização do arquivo</span>
-          <strong id="dataAtualizacao">Aguardando leitura do CSV...</strong>
-          <small>Mostrando a coluna <strong>Gerado em</strong> do arquivo processado em Python.</small>
-        </div>
-      </div>
-
-      <div class="hero-scoreboard">
-        <div class="score-badge">
-          <span class="score-label">Saúde da execução</span>
-          <strong id="motivationalTag">Aguardando leitura</strong>
-        </div>
-        <div class="score-ring-wrap">
-          <div class="score-ring">
-            <svg viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="48" class="ring-bg"></circle>
-              <circle cx="60" cy="60" r="48" class="ring-progress" id="ringProgress"></circle>
-            </svg>
-            <div class="ring-center">
-              <strong id="globalPercent">0,00%</strong>
-              <span>concluído</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <section class="view-switcher-panel card" aria-label="Selecionar visão do painel">
-      <div class="view-switcher-copy">
-        <p class="eyebrow">Visões do painel</p>
-        <h2>Escolha a página que quer acompanhar</h2>
-        <p>O cabeçalho mantém a identidade do portal; cada visão mostra onde agir para destravar o projeto.</p>
-      </div>
-      <div class="view-switcher-control">
-        <label for="viewSelector">Selecionar visão</label>
-        <select id="viewSelector" class="view-select">
-          <option value="index.html">Visão geral</option>
-          <option value="ocorrencias.html">Ocorrências abertas</option>
-          <option value="ranking.html">Mapa de apoio por líder</option>
-          <option value="frentes.html">Apoio por frentes</option>
-          <option value="status.html">Status geral</option>
-          <option value="graficos.html">Visão executiva de gargalos</option>
-          <option value="top20.html">Prioridades para destravar</option>
-        </select>
-      </div>
-    </section>
-    <section class="summary-grid">
-      <article class="mini-card card">
-        <span class="mini-label">Total de Cenários Válidos</span>
-        <small id="totalCenariosBase" class="mini-overline">Total: 0 - Bloqueados/Cancelados: 0</small>
-        <strong id="totalCenarios">0</strong>
-        <small>cenários válidos para execução</small>
-      </article>
-      <article class="mini-card card">
-        <span class="mini-label">Concluídos</span>
-        <strong id="totalConcluidos">0</strong>
-        <small>entregas já estabilizadas</small>
-      </article>
-      <article class="mini-card card">
-        <span class="mini-label">Em progresso</span>
-        <strong id="totalEmAndamento">0</strong>
-        <small>trabalho em curso</small>
-      </article>
-      <article class="mini-card card">
-        <span class="mini-label">Não iniciados</span>
-        <strong id="totalNaoIniciado">0</strong>
-        <small>itens que precisam de partida</small>
-      </article>
-      <article class="mini-card card">
-        <span class="mini-label">Bloqueados</span>
-        <strong id="totalBloqueados">0</strong>
-        <small>impedimentos ativos</small>
-      </article>
-      <article class="mini-card card">
-        <span class="mini-label">Cancelados</span>
-        <strong id="totalCancelados">0</strong>
-        <small>itens fora do fluxo de execução</small>
-      </article>
-    </section>
-
-    <section class="motivation-banner card gradient">
-      <div>
-        <p class="eyebrow">Recado do painel</p>
-        <h2 id="headlineCallout">Carregue o CSV para enxergar avanço, gargalos e pontos que precisam de ação conjunta.</h2>
-      </div>
-      <div class="banner-pill" id="headlinePill">Gestão por evidência</div>
-    </section>
-
-    <section class="quick-links-grid">
-      <a class="quick-link-card" href="ranking.html"><strong>🧑‍💼 Mapa de apoio por líder</strong><span>Ver distribuição, avanço e onde cada responsável precisa de apoio.</span></a>
-      <a class="quick-link-card" href="frentes.html"><strong>🧩 Apoio por frentes</strong><span>Comparar frentes, percentuais, bloqueios e gargalos por área.</span></a>
-      <a class="quick-link-card" href="status.html"><strong>📌 Status da execução</strong><span>Distribuição dos cenários por status para leitura de saúde.</span></a>
-      <a class="quick-link-card" href="top20.html"><strong>🚧 Prioridades para destravar</strong><span>Atacar bloqueados e não iniciados com foco em ação prática.</span></a>
-    </section>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
-  <script src="script.js?v=20260429_1712"></script>
-</body>
-</html>
+<div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div><div class="bg-grid"></div>
+<main class="login-shell center-shell"><p class="eyebrow">Painel de apoio à gestão</p><h1>🧭 Portal <span>de Destravamento</span></h1><div class="notice-icon" aria-hidden="true">⚠</div><p class="eyebrow">Comunicado de encerramento</p><h2>SITE DESCONTINUADO</h2><p class="hero-text">O Portal de Destravamento teve suas atividades encerradas e não está mais disponível para acesso ou atualização.</p><div class="info-box"><strong>Atividades encerradas</strong><small>Agradecemos a todos pela participação, dedicação e parceria ao longo desta jornada.</small></div></main></body></html>

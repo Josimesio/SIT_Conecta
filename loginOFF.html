@@ -6,7 +6,7 @@
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login | Portal de Destravamento Conecta - SIT </title>
+  <title>Site descontinuado | Portal de Destravamento</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -235,114 +235,21 @@
         padding: 28px;
       }
     }
-  </style>
+  
+.notice-icon {font-size: 3rem; margin-bottom: 18px; color: #925600;}
+.login-right h2 {color:#925600;font-size:clamp(1.8rem, 3vw, 2.6rem);line-height:1.12;}
+.closed-label {background:#fff0ce;color:#754500;padding:16px;border-radius:16px;text-align:center;font-weight:800;}
+.center-shell {width:min(850px,100%);min-height:0;display:block;text-align:center;padding:clamp(24px,6vw,64px);background:rgba(17,24,48,.88);}
+.center-shell .hero-text {margin:20px auto;}
+.center-shell .info-box {margin:26px auto 0;}
+.center-shell h2 {font-size:clamp(2rem,5vw,3.5rem);color:#ffd86b;margin:14px 0;line-height:1.1;}
+.center-shell .notice-icon {color:#ffd86b;margin:28px 0 0;}
+.center-shell .eyebrow {margin-bottom:16px;}
+.center-shell h1 {font-family:'Baloo 2',system-ui,sans-serif;font-size:clamp(1.8rem,4vw,3rem);line-height:1.1;margin:0;}
+.center-shell h1 span {color:#fff5a6;}
+@media(max-width:600px){body{padding:14px}.login-shell{min-height:0}.login-left,.login-right{padding:24px;}}
+</style>
 </head>
 <body>
-  <div class="bg-orb orb-1"></div>
-  <div class="bg-orb orb-2"></div>
-  <div class="bg-grid"></div>
-
-  <main class="login-shell">
-    <section class="login-left">
-      <p class="eyebrow">Painel de apoio à gestão</p>
-      <h1>🧭 Portal <span>de Destravamento - SIT</span></h1>
-      <p class="hero-text">
-        Visão de apoio à gestão para acompanhar cenários, ocorrências, dependências e pontos que precisam de ação.
-        O foco é destravar o projeto, não expor pessoas.
-      </p>
-
-      <div class="info-box">
-        <strong>Acesso controlado</strong>
-        <small>Informe usuário e senha para acessar a visão de gestão do projeto.</small>
-      </div>
-    </section>
-
-    <section class="login-right">
-      <h2>Entrar</h2>
-      <div class="login-subtitle">
-        Digite suas credenciais para acessar o portal.
-      </div>
-
-      <form id="formLogin" autocomplete="off">
-        <label for="user" class="form-label">Usuário</label>
-        <input
-          id="user"
-          name="login_usuario_manual"
-          type="text"
-          class="form-control"
-          autocomplete="off"
-          autocapitalize="off"
-          autocorrect="off"
-          spellcheck="false"
-          value=""
-        >
-
-        <label for="pass" class="form-label">Senha</label>
-        <input
-          id="pass"
-          name="login_senha_manual"
-          type="password"
-          class="form-control"
-          autocomplete="new-password"
-          autocapitalize="off"
-          autocorrect="off"
-          spellcheck="false"
-          value=""
-        >
-
-        <button type="submit" class="btn-login">Entrar no portal</button>
-        <div id="erro"></div>
-      </form>
-
-      <div class="login-foot">
-        O login deve ser digitado manualmente.
-      </div>
-    </section>
-  </main>
-
-  <script src="auth.js"></script>
-  <script>
-    limparSessao();
-
-    window.addEventListener("load", function () {
-      const campoUser = document.getElementById("user");
-      const campoPass = document.getElementById("pass");
-
-      campoUser.value = "";
-      campoPass.value = "";
-
-      setTimeout(function () {
-        campoUser.value = "";
-        campoPass.value = "";
-        campoUser.focus();
-      }, 50);
-    });
-
-    document.getElementById("formLogin").addEventListener("submit", function (e) {
-      e.preventDefault();
-
-      const u = document.getElementById("user").value.trim();
-      const p = document.getElementById("pass").value.trim();
-      const erro = document.getElementById("erro");
-
-      const resultado = fazerLogin(u, p);
-
-      if (resultado.sucesso) {
-        window.location.href = "index.html";
-        return;
-      }
-
-      if (resultado.erro === "usuario") {
-        erro.innerText = "Usuário não encontrado";
-        document.getElementById("user").focus();
-      } else if (resultado.erro === "senha") {
-        erro.innerText = "Senha incorreta";
-        document.getElementById("pass").value = "";
-        document.getElementById("pass").focus();
-      } else {
-        erro.innerText = "Falha no login";
-      }
-    });
-  </script>
-</body>
-</html>
+<div class="bg-orb orb-1"></div><div class="bg-orb orb-2"></div><div class="bg-grid"></div>
+<main class="login-shell"><section class="login-left"><p class="eyebrow">Painel de apoio à gestão</p><h1>🧭 Portal <span>de Destravamento - SIT</span></h1><p class="hero-text">Agradecemos a todos pela participação, dedicação e parceria ao longo desta jornada.</p><div class="info-box"><strong>Atividades encerradas</strong><small>O portal não está mais disponível.</small></div></section><section class="login-right"><div class="notice-icon" aria-hidden="true">⚠</div><p class="eyebrow" style="color:#5e6f86">Comunicado de encerramento</p><h2>SITE DESCONTINUADO</h2><p class="login-subtitle">O Portal de Destravamento teve suas atividades encerradas e não está mais disponível para acesso ou atualização.</p><div class="closed-label">Acesso encerrado</div><div class="login-foot">Obrigado por fazer parte desta jornada.</div></section></main></body></html>
